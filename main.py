@@ -1,5 +1,6 @@
 
 import os
+from datetime import datetime
 
 FOLDERS = [
     "01_Video",
@@ -11,18 +12,30 @@ FOLDERS = [
 ]
 
 def create_project():
-    project_name = input("Loyiha nomini kiriting: ").strip()
+    print("\n===== FRAMEFLOW =====")
+    print("Professional Video Project Manager\n")
+
+    project_name = input("Loyiha nomi: ").strip()
 
     if not project_name:
-        print("Loyiha nomi kiritilmadi!")
+        print("Xatolik: Loyiha nomi kiritilmadi!")
         return
 
-    os.makedirs(project_name, exist_ok=True)
+    safe_name = project_name
+    date = datetime.now().strftime("%Y-%m-%d")
+    folder_name = f"{safe_name}_{date}"
+
+    if os.path.exists(folder_name):
+        print("Bu loyiha allaqachon mavjud!")
+        return
+
+    os.makedirs(folder_name)
 
     for folder in FOLDERS:
-        os.makedirs(os.path.join(project_name, folder), exist_ok=True)
+        os.makedirs(os.path.join(folder_name, folder))
 
     print("\nFrameFlow: Loyiha muvaffaqiyatli yaratildi!")
+    print(f"Manzil: {os.path.abspath(folder_name)}")
     print("Barcha papkalar tayyor.")
 
 if __name__ == "__main__":
